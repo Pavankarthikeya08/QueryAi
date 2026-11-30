@@ -13,7 +13,7 @@ export default function App() {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:4000/api/ask', { question });
+      const res = await axios.post('/api/ask', { question });
       setHistory(prev => [...prev, { question, result: res.data }]);
     } catch (err) {
       setHistory(prev => [...prev, { question, error: 'Something went wrong' }]);
