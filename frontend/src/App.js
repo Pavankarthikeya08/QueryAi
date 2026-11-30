@@ -16,7 +16,12 @@ export default function App() {
       const res = await axios.post('/api/ask', { question });
       setHistory(prev => [...prev, { question, result: res.data }]);
     } catch (err) {
-      setHistory(prev => [...prev, { question, error: 'Something went wrong' }]);
+      const status = err.response?.status;
+      const detail = err.response?.data?.error;
+      const error = status === 400 && typeof detail === 'string'
+        ? detail
+        : 'QueryAI could not finish that request. Try again in a moment.';
+      setHistory(prev => [...prev, { question, error }]);
     }
 
     setQuestion('');
@@ -40,7 +45,7 @@ export default function App() {
             <p>Try asking:</p>
             <span onClick={() => setQuestion('Show monthly revenue')}>📊 Show monthly revenue</span>
             <span onClick={() => setQuestion('Which department has highest salary?')}>💰 Highest salary by department</span>
-            <span onClick={() => setQuestion('Predict revenue for next 3 months')}>📈 Predict next 3 months</span>
+            <span onClick={() => setQuestion('Predict revenue for next 3 months')}>📈 Predict revenue for the next 3 months</span>
           </div>
         )}
 

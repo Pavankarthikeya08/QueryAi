@@ -339,7 +339,11 @@ async function predictFromQuestion(question) {
   const schema = await getDatabaseSchema();
 
   // 2. ask Gemini to produce SQL + x/y suggestions
-  const geminiResult = await generateSQLWithGemini({ question, schema });
+  const metricQuestion = /^(?:predict|forecast)\s+(?:the\s+)?next\s+\d+\s+(?:months?|periods?)\s*[?.!]*$/i.test(question.trim())
+    ? "Forecast monthly revenue"
+    : question;
+  const historicalQuestion = `Retrieve historical observations for this forecast request: "${metricQuestion}". Return a time column and a numeric metric column, ordered chronologically. Do not predict future values or filter to future dates. Use all available historical observations.`;
+  const geminiResult = await generateSQLWithGemini({ question: historicalQuestion, schema });
 
   if (!geminiResult || !geminiResult.sql) {
     return { error: "Couldn't generate SQL for prediction." };
