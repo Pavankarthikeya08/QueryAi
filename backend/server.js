@@ -25,7 +25,7 @@
 // // app.post("/api/ask", async (req, res) => {
 // //   try {
 // //     const { question } = req.body;
-// //     if (!question || !question.trim()) {
+// //     if (typeof question !== "string" || !question.trim() || question.length > 500) {
 // //       console.warn("⚠️ Missing question in request");
 // //       return res.status(400).json({ error: "No question provided." });
 // //     }
@@ -256,14 +256,7 @@
 // /* ==========================================================
 //    🚀 Start Server
 //    ========================================================== */
-// const frontendBuildPath = path.join(__dirname, "..", "frontend", "build");
-app.use(express.static(frontendBuildPath));
-app.use((req, res, next) => {
-  if (req.method !== "GET" || req.path.startsWith("/api/")) return next();
-  res.sendFile(path.join(frontendBuildPath, "index.html"));
-});
-
-const PORT = process.env.PORT || 4000;
+// const PORT = process.env.PORT || 4000;
 // app.listen(PORT, () => console.log(`✅ Backend running on port ${PORT}`));
 // ================================
 // 🧠 ChatDB – Backend Server (final)
@@ -430,7 +423,7 @@ async function inverseFromQuestion(question) {
 app.post("/api/ask", async (req, res) => {
   try {
     const { question } = req.body;
-    if (!question || !question.trim()) {
+    if (typeof question !== "string" || !question.trim() || question.length > 500) {
       return res.status(400).json({ error: "No question provided." });
     }
 
@@ -587,4 +580,10 @@ app.get("/api/schema", async (req, res) => {
    Start server
    ========================================================== */
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => console.log(`✅ Backend running on port ${PORT}`));
+if (require.main === module) {
+  const frontendBuildPath = path.join(__dirname, "..", "frontend", "build");
+  app.use(express.static(frontendBuildPath));
+  app.listen(PORT, () => console.log(`✅ Backend running on port ${PORT}`));
+}
+
+module.exports = app;

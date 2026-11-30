@@ -3,6 +3,7 @@
 // ================================
 const sqlite3 = require("sqlite3").verbose();
 const mysql = require("mysql2/promise");
+const path = require("path");
 const dotenv = require("dotenv");
 
 dotenv.config();
@@ -29,8 +30,8 @@ async function getDB() {
     return cachedDB;
   } else {
     // 🟣 SQLite Connection
-    const dbPath = process.env.SQLITE_PATH || "./db/database.db";
-    const conn = new sqlite3.Database(dbPath, (err) => {
+    const dbPath = process.env.SQLITE_PATH || path.join(__dirname, "../db/database.db");
+    const conn = new sqlite3.Database(dbPath, sqlite3.OPEN_READONLY, (err) => {
       if (err) console.error("❌ Error opening SQLite database:", err.message);
       else console.log("✅ Connected to SQLite database");
     });

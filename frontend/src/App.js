@@ -9,7 +9,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   async function handleAsk() {
-    if (!question.trim()) return;
+    if (loading || !question.trim()) return;
     setLoading(true);
 
     try {
@@ -30,7 +30,7 @@ export default function App() {
   return (
     <div className="app">
       <div className="header">
-        <h1>🧠 ChatDB</h1>
+        <h1>🧠 QueryAI</h1>
         <p>Ask anything about your data in plain English</p>
       </div>
 
@@ -73,7 +73,7 @@ export default function App() {
                       y={item.result.y}
                     />
                   )}
-                  {item.result.rows && item.result.display === 'table' && (
+                  {item.result.rows?.length > 0 && item.result.display === 'table' && (
                     <table>
                       <thead>
                         <tr>{Object.keys(item.result.rows[0]).map(k => <th key={k}>{k}</th>)}</tr>
@@ -111,6 +111,7 @@ export default function App() {
           onKeyDown={handleKeyDown}
           placeholder="Ask about your data..."
           disabled={loading}
+          maxLength={500}
         />
         <button onClick={handleAsk} disabled={loading}>Ask</button>
       </div>

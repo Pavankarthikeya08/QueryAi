@@ -1,0 +1,33 @@
+{
+  "framework": null,
+  "installCommand": "npm ci && npm ci --prefix frontend",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/build",
+  "functions": {
+    "api/queryai.js": {
+      "includeFiles": "backend/db/database.db"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/ask",
+      "destination": "/api/queryai?queryaiRoute=ask"
+    },
+    {
+      "source": "/api/schema",
+      "destination": "/api/queryai?queryaiRoute=schema"
+    },
+    {
+      "source": "/api/predict",
+      "destination": "/api/queryai?queryaiRoute=predict"
+    },
+    {
+      "source": "/api/inverse",
+      "destination": "/api/queryai?queryaiRoute=inverse"
+    },
+    {
+      "source": "/api/insights",
+      "destination": "/api/queryai?queryaiRoute=insights"
+    }
+  ]
+}
