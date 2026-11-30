@@ -256,12 +256,20 @@
 // /* ==========================================================
 //    🚀 Start Server
 //    ========================================================== */
-// const PORT = process.env.PORT || 4000;
+// const frontendBuildPath = path.join(__dirname, "..", "frontend", "build");
+app.use(express.static(frontendBuildPath));
+app.use((req, res, next) => {
+  if (req.method !== "GET" || req.path.startsWith("/api/")) return next();
+  res.sendFile(path.join(frontendBuildPath, "index.html"));
+});
+
+const PORT = process.env.PORT || 4000;
 // app.listen(PORT, () => console.log(`✅ Backend running on port ${PORT}`));
 // ================================
 // 🧠 ChatDB – Backend Server (final)
 // ================================
 const express = require("express");
+const path = require("path");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const dotenv = require("dotenv");
